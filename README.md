@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/github/license/SuryaPrakash-root/Portfolio?style=for-the-badge" alt="License">
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"></a>
   <a href="https://vercel.com/"><img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Deployment"></a>
-  <a href="https://mistral.ai/"><img src="https://img.shields.io/badge/Mistral-FF7E00?style=for-the-badge&logo=mistralai&logoColor=white" alt="Mistral API"></a>
+  <a href="https://opencode.ai/"><img src="https://img.shields.io/badge/OpenCode-000000?style=for-the-badge&logo=openai&logoColor=white" alt="OpenCode API"></a>
   <a href="https://github.com/SuryaPrakash-root/Portfolio/stargazers"><img src="https://img.shields.io/github/stars/SuryaPrakash-root/Portfolio?style=for-the-badge&color=ffd700" alt="Repo Stars"></a>
   <a href="https://github.com/SuryaPrakash-root/Portfolio/graphs/contributors"><img src="https://img.shields.io/github/contributors/SuryaPrakash-root/Portfolio?style=for-the-badge&color=ff69b4" alt="Contributors"></a>
 </p>
@@ -52,7 +52,7 @@ It's not just a portfolio—it's an intelligent representation of my professiona
 | ----------------- | --------------------------------------------------------------------------------------------------------------------- |
 | **Frontend**      | [Next.js](https://nextjs.org/), [React](https://reactjs.org/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/) |
 | **Backend**       | [Node.js](https://nodejs.org/), Next.js API Routes                                                                     |
-| **AI & APIs**     | [Mistral AI](https://mistral.ai/), [GitHub API](https://docs.github.com/en/rest)      |
+| **AI & APIs**     | [OpenCode](https://opencode.ai/) (`mimo-v2.6-flash-free`), [GitHub API](https://docs.github.com/en/rest)      |
 | **Deployment**    | [Vercel](https://vercel.com/)                                                                                         |
 | **Package Manager**| [pnpm](https://pnpm.io/)                                                                                              |
 
@@ -84,7 +84,7 @@ Want to get this project running on your local machine? Follow these simple step
 #### **Prerequisites**
 -   Node.js (v18 or higher)
 -   pnpm package manager
--   Mistral API Token
+-   OpenCode API key + org id (free-tier `mimo-v2.6-flash-free` model)
 
 #### **Local Setup**
 
@@ -102,10 +102,16 @@ Want to get this project running on your local machine? Follow these simple step
 3.  **Set up your environment variables:**
     Create a `.env.local` file in the root of your project and add the following:
     ```env
-    MISTRAL_API_KEY="your_mistral_api_key_here"
+    OPENCODE_BASE_URL="https://opencode.ai/inference/openai/v1"
+    OPENCODE_MODEL="mimo-v2.6-flash-free"
+    OPENCODE_API_KEY="your_opencode_api_key_here"
+    OPENCODE_ORG_ID="your_opencode_org_id_here"
     NODE_ENV="development"
     ```
-    *   Get your Mistral API Key from [console.mistral.ai](https://console.mistral.ai/).
+    *   The AI chat runs on OpenCode's free-tier `mimo-v2.6-flash-free` model
+        (OpenAI-compatible endpoint) — it replaced Mistral AI, whose API key expired.
+    *   Get your key and org id from the [OpenCode Console](https://opencode.ai/console/account#api-keys).
+    *   `.env.local` is gitignored — never commit it.
 
 4.  **Run the development server:**
     ```sh
@@ -189,4 +195,4 @@ This project is open-sourced under the **MIT License**. See the [LICENSE](LICENS
 
 ### **Tags**
 
-`#AIPortfolio` `#Cybersecurity` `#SecurityEngineering` `#NextJS` `#React` `#AI` `#MachineLearning` `#NetworkSecurity` `#ThreatDetection` `#Portfolio` `#Vercel` `#MistralAI` `#WebDevelopment` `#InteractiveUI` `#InfoSec`
+`#AIPortfolio` `#Cybersecurity` `#SecurityEngineering` `#NextJS` `#React` `#AI` `#MachineLearning` `#NetworkSecurity` `#ThreatDetection` `#Portfolio` `#Vercel` `#OpenCode` `#WebDevelopment` `#InteractiveUI` `#InfoSec`

@@ -1,4 +1,4 @@
-import { mistral } from '@ai-sdk/mistral';
+import { createOpenAI } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 import { SYSTEM_PROMPT } from './prompt';
 import { getContact } from './tools/getContact';
@@ -12,6 +12,38 @@ import { getSports } from './tools/getSports';
 import { getWeather } from './tools/getWeather';
 
 export const maxDuration = 30;
+
+// ---------------------------------------------------------------------------
+// Model provider: OpenCode free-tier inference (OpenAI-compatible endpoint).
+// Replaces the previous Mistral setup, whose API key had expired.
+// ---------------------------------------------------------------------------
+const OPENCODE_BASE_URL =
+  process.env.OPENCODE_BASE_URL ?? 'https://opencode.ai/inference/openai/v1';
+const OPENCODE_MODEL = process.env.OPENCODE_MODEL ?? 'mimo-v2.6-flash-free';
+const OPENCODE_ORG_ID = process.env.OPENCODE_ORG_ID;
+
+function createProvider() {
+  const apiKey = process.env.OPENCODE_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      'OPENCODE_API_KEY is not set. Add it to .env.local (and to your Vercel project environment variables).',
+    );
+  }
+  if (!OPENCODE_ORG_ID) {
+    throw new Error(
+      'OPENCODE_ORG_ID is not set. Add it to .env.local (and to your Vercel project environment variables).',
+    );
+  }
+
+  return createOpenAI({
+    name: 'opencode',
+    baseURL: OPENCODE_BASE_URL,
+    apiKey,
+    headers: { 'x-opencode-org-id': OPENCODE_ORG_ID },
+    // Third-party endpoint, so don't send OpenAI-only fields.
+    compatibility: 'compatible',
+  });
+}
 
 // ❌ Pas besoin de l'export ici, Next.js n'aime pas ça
 function errorHandler(error: unknown) {
@@ -62,7 +94,7 @@ export async function POST(req: Request) {
     };
 
     const result = streamText({
-      model: mistral('mistral-large-latest'),
+      model: createProvider().chat(OPENCODE_MODEL),
       messages: filteredMessages,
       toolCallStreaming: true,
       tools,

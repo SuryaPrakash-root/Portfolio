@@ -8,21 +8,28 @@ Run this command in your terminal:
 pnpm install
 ```
 
-This will install the Mistral AI SDK and other dependencies.
+This will install the AI SDK and the OpenCode-compatible provider.
 
 ## 🔐 **Step 2: Set Up Environment Variables**
 
 Create a file called `.env.local` in your project root with this content:
 
 ```env
-# Mistral AI API Configuration
-MISTRAL_API_KEY=your_actual_mistral_api_key_here
+# OpenCode free-tier inference (OpenAI-compatible endpoint)
+OPENCODE_BASE_URL=https://opencode.ai/inference/openai/v1
+OPENCODE_MODEL=mimo-v2.6-flash-free
+OPENCODE_API_KEY=your_opencode_api_key_here
+OPENCODE_ORG_ID=your_opencode_org_id_here
 
 # Environment
 NODE_ENV=development
 ```
 
-**Replace `your_actual_mistral_api_key_here` with your real Mistral API key.**
+**Replace the placeholder values with your real OpenCode credentials**
+(<https://opencode.ai/console/account#api-keys>).
+
+> `.env.local` is listed in `.gitignore`. Do not commit it — the previous
+> Mistral key leaked this way and had to be rotated.
 
 ## 🎯 **Step 3: Test Locally**
 
@@ -40,7 +47,11 @@ Visit `http://localhost:3000` to test your portfolio.
 2. **Connect to Vercel**:
    - Go to [vercel.com](https://vercel.com)
    - Import your GitHub repository
-   - Add environment variable: `MISTRAL_API_KEY` with your API key
+   - Add these environment variables (Project → Settings → Environment Variables):
+     - `OPENCODE_BASE_URL`
+     - `OPENCODE_MODEL`
+     - `OPENCODE_API_KEY`
+     - `OPENCODE_ORG_ID`
 3. **Deploy!**
 
 ## ✅ **What's Been Updated:**
@@ -48,7 +59,7 @@ Visit `http://localhost:3000` to test your portfolio.
 - ✅ **Personal Information**: Yuvraj Singh, 22, Gurugram
 - ✅ **Contact Details**: Email, phone, LinkedIn, GitHub, Instagram
 - ✅ **AI Personality**: Customized with your background and experience
-- ✅ **API Integration**: Switched from OpenAI to Mistral AI
+- ✅ **API Integration**: Switched from OpenAI to Mistral AI, then to OpenCode's free `mimo-v2.6-flash-free` model (the Mistral key expired)
 - ✅ **Professional Experience**: All your internships and projects
 - ✅ **Skills**: Data science, AI, machine learning focus
 

@@ -1,1 +1,16 @@
 node_modules
+
+# secrets
+.env
+.env.local
+.env.*.local
+
+# next.js
+.next/
+out/
+
+# misc
+.DS_Store
+*.pem
+.vercel
+*.tsbuildinfo
